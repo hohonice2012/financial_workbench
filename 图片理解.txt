@@ -1,0 +1,78 @@
+💡说明：
+• 本地图片处理方式（转换成 base64 格式）适用于内外网；
+• 不同模型限制或使用请注意查看支持模型的详细说明。
+Chat 请求示例
+import base64
+from openai import OpenAI
+
+model = "gpt-5.1" # 换成支持的模型名，Doubao-Seed-2.0-Pro/Lite/Mini...
+api_key = "申请的API_KEY" # 换成申请的API_KEY
+image_path = "small.png"
+
+client = OpenAI(
+    api_key=api_key,
+    base_url="https://aihub.gz4399.com/v1"
+)
+
+with open(image_path, "rb") as f:
+    image = base64.b64encode(f.read()).decode("utf-8")
+
+image_url = f"data:image/png;base64,{image_data}"
+
+response = client.chat.completions.create(
+    model=model,
+    messages=[
+        {
+            "role": "user",
+            "content": [
+                {
+                    "type": "text", 
+                    "text": "请详细解析这张图片的所有内容细节。"
+                },
+                {
+                    "type": "image_url",
+                    "image_url": {"url": image_url},
+                },
+            ],
+        }
+    ],
+)
+
+print(response.choices[0])Responses 请求示例
+import base64
+from openai import OpenAI
+
+model = "gpt-5.1" # 换成支持的模型名，Doubao-Seed-2.0-Pro/Lite/Mini...
+api_key = "申请的API_KEY" # 换成申请的API_KEY
+image_path = "small.png"
+
+client = OpenAI(
+    api_key=api_key,
+    base_url="https://aihub.gz4399.com/v1"
+)
+
+with open(image_path, "rb") as f:
+    image = base64.b64encode(f.read()).decode("utf-8")
+
+image_url = f"data:image/png;base64,{image_data}"
+
+response = client.responses.create(
+    model=model,
+    input=[
+        {
+            "role": "user",
+            "content": [
+                {
+                    "type": "input_image",
+                    "image_url": image_url
+                },
+                {
+                    "type": "input_text",
+                    "text": "请描述这张图片的内容。"
+                },
+            ],
+        }
+    ]
+)
+
+print(response)

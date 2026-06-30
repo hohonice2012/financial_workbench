@@ -1,0 +1,61 @@
+Chat 请求示例
+from openai import OpenAI
+
+
+model = "gpt-5.1" # 换成支持的模型名
+api_key = "申请的API_KEY" # 换成申请的API_KEY
+
+client = OpenAI(
+    api_key=api_key,
+    base_url="https://aihub.gz4399.com/v1"
+)
+
+completion = client.chat.completions.create(
+    model=model,
+    messages=[
+        {"role": "system", "content": "You are a helpful assistant."},
+        {"role": "user", "content": "Hello!"}
+    ]
+)
+
+print(completion.choices[0].message)响应示例：
+ChatCompletionMessage(content='Hello! How can I assist you today?', role='assistant', function_call=None, tool_calls=None)Responses 请求示例
+AIHUB 已支持 OpenAI Responses API，示例代码：
+from openai import OpenAI
+
+client = OpenAI(
+    api_key="申请的个人 key",
+    base_url="https://aihub.gz4399.com/v1",
+)
+MODEL = "gpt-5.2"
+
+# 纯文本输入
+response = client.responses.create(model=MODEL, input="用一句话介绍广州。")
+print(response.output_text)
+
+# 带 instructions 系统指令
+response = client.responses.create(
+    model=MODEL,
+    instructions="你是一位专业的旅游顾问，回答简洁，不超过50字。",
+    input="广州有哪些必去景点？",
+)
+print(response.output_text)
+
+# 多轮对话（input 传入消息数组）
+response = client.responses.create(
+    model=MODEL,
+    input=[
+        {"role": "user", "content": "我叫小明，今年25岁。"},
+        {"role": "assistant", "content": "你好，小明！很高兴认识你。"},
+        {"role": "user", "content": "你还记得我叫什么吗？几岁？"},
+    ],
+)
+print(response.output_text)
+
+# 使用 web_search_preview 联网工具
+response = client.responses.create(
+    model=MODEL,
+    input="今天广州天气怎样？",
+    tools=[{"type": "web_search_preview"}],
+)
+print(response.output_text)
